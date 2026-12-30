@@ -177,9 +177,67 @@
       .b-col.adult { border-right: none; border-bottom: 1.5px dashed #DFCFA9; }
       .card { padding: 17px; }
     }
+
+    /* STICKY FLOATING AGE BAR (APPEARS ON SCROLL) */
+    .sticky-age-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 90;
+      background: rgba(19, 53, 40, 0.96); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--gold);
+      padding: 8px 12px;
+      transform: translateY(-110%); transition: transform 0.24s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    }
+    .sticky-age-bar.visible { transform: translateY(0); }
+    .sticky-age-inner {
+      max-width: 980px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .sticky-age-label {
+      font-size: 0.78rem; color: #F4D89B; font-weight: 700; letter-spacing: 0.04em;
+    }
+    .sticky-pills {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .s-age-btn {
+      font-family: Georgia, serif; font-size: 0.79rem; font-weight: 700;
+      padding: 6px 11px; border-radius: 999px;
+      border: 1px solid rgba(201,154,75,0.65); background: rgba(255,255,255,0.09);
+      color: #FDF8EC; cursor: pointer; transition: all 0.15s;
+    }
+    .s-age-btn:hover { background: rgba(201,154,75,0.28); }
+    .s-age-btn.active { background: var(--gold); color: var(--emerald-dark); border-color: var(--gold); }
+
+    .age-toast {
+      position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 16px);
+      background: var(--emerald-dark); color: #FFFDF7; border: 1.5px solid var(--gold);
+      padding: 8px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.26); z-index: 100;
+      opacity: 0; pointer-events: none; transition: all 0.22s ease;
+    }
+    .age-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 600px) {
+      .sticky-age-label { display: none; }
+      .sticky-age-inner { justify-content: center; }
+      .s-age-btn { padding: 5px 9px; font-size: 0.76rem; }
+    }
   </style>
 </head>
 <body>
+
+  <!-- STICKY AGE SWITCHER BAR (VISIBLE WHILE SCROLLING DOWN) -->
+  <div id="stickyAgeBar" class="sticky-age-bar" role="region" aria-label="Швидка зміна віку дитини">
+    <div class="sticky-age-inner">
+      <span class="sticky-age-label">🔎 Лінза віку:</span>
+      <div class="sticky-pills">
+        <button type="button" class="s-age-btn" data-age="3_5" onclick="setAge('3_5', null, true)">🌱 3,5–5 р.</button>
+        <button type="button" class="s-age-btn active" data-age="6_10" onclick="setAge('6_10', null, true)">📖 6–10 р.</button>
+        <button type="button" class="s-age-btn" data-age="10_13" onclick="setAge('10_13', null, true)">🧭 10–13 р.</button>
+        <button type="button" class="s-age-btn" data-age="14_16" onclick="setAge('14_16', null, true)">⚡ 14–16+ р.</button>
+      </div>
+    </div>
+  </div>
+  <div id="ageToast" class="age-toast" role="status" aria-live="polite"></div>
 
   <header class="hero">
     <div class="hero-tag">Сімейна освітньо-правова серія «Золотий Сувій» · © ДАРІКСАНВІКІ</div>
@@ -195,6 +253,7 @@
       <h2>Про що насправді ці книги — без прикрас</h2>
       <p>Коли дорослі чують слова «угоди», «судовий наказ» або «баланс грошей», перша думка природна: <em>«Куди це моїй дитині в 7 чи 11 років? Це ж занадто важко!»</em>. А коли їм показують казку про горішки й білочку, виникає інше запитання: <em>«Гарно, але чим це допоможе в реальному житті?»</em>.</p>
       <p style="margin-bottom:0;">Серія «Золотий Сувій» — це <strong>місток між цими двома світами</strong>. У книзі для 7 років немає жодного слова про «інфляцію» чи «естопель» — там живе тепла казка й гра. У 11 років — детективне розслідування. У 15 — спокійний підлітковий реалізм без казкових декорацій. Але під кожною історією лежить <strong>справжній життєвий механізм</strong>, який захищатиме вашу дитину все життя — а наприкінці розділу є коротка опора і для вас.</p>
+      <p style="margin:10px 0 0; color:var(--emerald); font-style:italic;">У світі, де кожен має під рукою штучний інтелект, ці книжки вчать не «вгадувати одну правильну відповідь», а <strong>бачити одразу кілька дверей виходу й думати на 2–3 кроки вперед</strong> — спокійно й без паніки.</p>
     </section>
 
     <!-- 2. INTERACTIVE ADULT <-> CHILD BRIDGE -->
@@ -204,10 +263,10 @@
       <p style="margin-bottom:6px;">Натисніть на вік саме вашої дитини — і подивіться праворуч, як доросла проблема перетворюється на зрозумілу й безпечну історію її віку:</p>
 
       <div class="age-bar" role="tablist" aria-label="Вибір віку дитини">
-        <button class="age-btn" onclick="setAge('3_5', this)">🌱 3,5–5 років<small>Вірші, склади й Шукалка</small></button>
-        <button class="age-btn active" onclick="setAge('6_10', this)">📖 6–10 років<small>Теплі казки без сухих термінів</small></button>
-        <button class="age-btn" onclick="setAge('10_13', this)">🧭 10–13 років<small>Детектив і Клуб Вартових</small></button>
-        <button class="age-btn" onclick="setAge('14_16', this)">⚡ 14–16+ років<small>Реальні підліткові кейси</small></button>
+        <button class="age-btn" data-age="3_5" onclick="setAge('3_5', this, false)">🌱 3,5–5 років<small>Вірші, склади й Шукалка</small></button>
+        <button class="age-btn active" data-age="6_10" onclick="setAge('6_10', this, false)">📖 6–10 років<small>Теплі казки без сухих термінів</small></button>
+        <button class="age-btn" data-age="10_13" onclick="setAge('10_13', this, false)">🧭 10–13 років<small>Детектив і Клуб Вартових</small></button>
+        <button class="age-btn" data-age="14_16" onclick="setAge('14_16', this, false)">⚡ 14–16+ років<small>Реальні підліткові кейси</small></button>
       </div>
 
       <div id="bridgeList"></div>
@@ -263,7 +322,7 @@
   </main>
 
   <footer>
-    <strong>Сімейна освітньо-правова серія «Золотий Сувій» · Авторська методика © ДАРІКСАНВІКІ, 2026</strong><br>
+    <strong>Сімейна освітньо-правова серія «Золотий Сувій» · Авторська методика © ДАРІКСАНВІКІ, 2027</strong><br>
     Видання мають освітньо-пізнавальний характер і не замінюють індивідуальної консультації адвоката чи юриста.
   </footer>
 
@@ -370,7 +429,7 @@
         q: "<strong>Сцена для 14–16+ років:</strong> Підліток хоче купити кросівки в Instagram за 3 000 грн (продавець просить скинути на особисту картку за 10 хвилин) — або йому в чаті пропонують 2 000 грн за «оренду його картки на тиждень». Яка одна звичка рятує одразу від обох пасток?",
         opts: [
           { t: "Пауза на 3 вдихи + чітка межа: жодних переказів незнайомцям на особисту картку (там не працює повернення через банк) і жодної передачі своєї картки чи КЕП («це продовження мого паспорта»)", ok: true, parent: "<strong>Очима мами й тата:</strong> одна така розмова у 14 років реально рятує від блокування рахунків на роки, чужих боргів і кримінальних справ. А в книзі для вас є окрема сторінка «Для того, хто стоїть поруч»." },
-          { t: "Довіритися, якщо акаунт має гарні фото й багато підписників", ok: false, parent: "<strong>Очима мами й тата:</strong> у 2026 році підроблені відгуки й вербування підлітків у «дропи» — масова пастка. Книга дає підлітку не залякування, а холодний імунітет і фразу для дзвінка вам без сорому." }
+          { t: "Довіритися, якщо акаунт має гарні фото й багато підписників", ok: false, parent: "<strong>Очима мами й тата:</strong> у 2027 році підроблені відгуки й вербування підлітків у «дропи» — масова пастка. Книга дає підлітку не залякування, а холодний імунітет і фразу для дзвінка вам без сорому." }
         ]
       }
     };
@@ -378,13 +437,37 @@
     let currentAge = "6_10";
     let currentTopic = "Поділитися враженням";
 
-    function setAge(age, btn) {
+    let toastTimer = null;
+    function showAgeToast(msg) {
+      const t = document.getElementById("ageToast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function setAge(age, btn, fromSticky) {
       currentAge = age;
-      document.querySelectorAll(".age-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+      document.querySelectorAll(".age-btn, .s-age-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-age") === age);
+      });
       renderBridge();
       renderTry();
+      if (fromSticky) {
+        showAgeToast("Лінзу оновлено: " + AGE_LABELS[age]);
+      }
     }
+
+    function handleStickyBar() {
+      const bar = document.getElementById("stickyAgeBar");
+      const mainBar = document.querySelector(".age-bar");
+      if (!bar || !mainBar) return;
+      const rect = mainBar.getBoundingClientRect();
+      bar.classList.toggle("visible", rect.bottom < 0);
+    }
+    window.addEventListener("scroll", handleStickyBar, { passive: true });
+    window.addEventListener("resize", handleStickyBar);
 
     function renderBridge() {
       const wrap = document.getElementById("bridgeList");
