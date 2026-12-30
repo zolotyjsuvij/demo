@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Відкрита сімейна вітальня серії «Золотий Сувій»: подивіться, як реальні дорослі ситуації з договорами, грошима й документами перекладаються теплою мовою вашої дитини (3,5–16+ років)." />
+  <title>Золотий Сувій · Тиха вітальня для однієї родини (Демо-місток)</title>
+  <style>
+    :root {
+      --emerald: #1E4D3B;
+      --emerald-dark: #133528;
+      --bronze: #9E6B1E;
+      --gold: #C99A4B;
+      --gold-soft: #F5E8C8;
+      --parchment: #FDF8EC;
+      --mint: #F2F7F4;
+      --blue-bg: #EDF4F9;
+      --blue-border: #3B6E8C;
+      --white: #FFFFFF;
+      --ink: #1F2622;
+      --muted: #56635C;
+      --ok-bg: #E7F5ED; --ok-border: #2C7A4E; --ok-text: #164C2E;
+      --warn-bg: #FEF6E3; --warn-border: #C99A4B; --warn-text: #7A4E10;
+      --radius: 15px;
+      --shadow: 0 7px 22px rgba(30, 77, 59, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Georgia, "Times New Roman", serif;
+      background: var(--parchment); color: var(--ink); line-height: 1.66;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 60%, #255E48 100%);
+      color: var(--parchment); padding: 36px 18px 30px; text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+    .hero-tag {
+      display: inline-block; font-size: 0.77rem; letter-spacing: 0.13em; text-transform: uppercase;
+      color: #F4D89B; border: 1px solid rgba(201,154,75,0.58);
+      padding: 4px 13px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(1.5rem, 4vw, 2.2rem); color: #FFFDF7; line-height: 1.24; }
+    .hero p { margin: 0 auto; max-width: 740px; font-size: 0.99rem; color: #DFEFE7; }
+
+    .container { max-width: 980px; margin: 24px auto 56px; padding: 0 15px; }
+
+    .card {
+      background: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius);
+      padding: 22px 24px; margin-bottom: 20px; box-shadow: var(--shadow);
+    }
+    .card.warm { background: #FFFBF0; }
+    .card.mint { background: var(--mint); }
+    .card.blue { background: var(--blue-bg); border-color: var(--blue-border); }
+    .card h2 { margin: 0 0 10px; color: var(--emerald); font-size: 1.32rem; line-height: 1.3; }
+    .card h3 { margin: 0 0 8px; color: var(--emerald); font-size: 1.08rem; }
+
+    .pill {
+      display: inline-block; background: var(--mint); color: var(--emerald);
+      border: 1px solid var(--gold); border-radius: 999px; padding: 3px 11px;
+      font-size: 0.76rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .pill.bronze { background: var(--warn-bg); color: var(--bronze); }
+    .pill.dark { background: var(--emerald); color: var(--parchment); border-color: var(--emerald); }
+
+    /* AGE LENS SWITCHER */
+    .age-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 9px; margin: 14px 0 18px;
+    }
+    .age-btn {
+      font-family: Georgia, serif; padding: 12px 11px; border-radius: 12px;
+      border: 1.5px solid var(--gold); background: var(--white); color: var(--emerald);
+      font-weight: 700; font-size: 0.88rem; cursor: pointer; text-align: center; transition: all 0.16s;
+    }
+    .age-btn small { display: block; font-weight: 400; font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .age-btn:hover { background: var(--mint); transform: translateY(-1px); }
+    .age-btn.active {
+      background: var(--emerald); color: var(--parchment); border-color: var(--emerald);
+      box-shadow: 0 4px 12px rgba(30,77,59,0.22);
+    }
+    .age-btn.active small { color: #D7EAE0; }
+
+    /* ADULT <-> CHILD BRIDGE CARDS */
+    .bridge-card {
+      background: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius);
+      margin-bottom: 16px; overflow: hidden; box-shadow: var(--shadow);
+    }
+    .bridge-head {
+      background: #FAF2DF; padding: 11px 18px; border-bottom: 1px solid #E5D4AE;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .bridge-head strong { color: var(--emerald); font-size: 1rem; }
+    .bridge-cols {
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .b-col { padding: 16px 18px; }
+    .b-col.adult { background: #FFFDF8; border-right: 1.5px dashed #DFCFA9; }
+    .b-col.child { background: var(--mint); }
+    .b-label {
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+      font-weight: 700; margin-bottom: 6px; display: block;
+    }
+    .b-col.adult .b-label { color: var(--bronze); }
+    .b-col.child .b-label { color: var(--emerald); }
+    .b-col p { margin: 0 0 8px; font-size: 0.92rem; }
+    .book-tag {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--emerald-dark);
+      background: var(--white); border: 1px solid var(--gold); padding: 3px 10px; border-radius: 8px;
+    }
+
+    /* LIVE TRY-IT SCENARIO */
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 10px; margin-top: 12px; }
+    .choice-btn {
+      font-family: Georgia, serif; text-align: left; padding: 12px 14px; border-radius: 11px;
+      border: 1.5px solid #D4C198; background: var(--parchment); color: var(--ink);
+      font-size: 0.91rem; cursor: pointer; transition: all 0.16s;
+    }
+    .choice-btn:hover { border-color: var(--emerald); background: var(--mint); }
+    .choice-btn.picked { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .choice-btn.picked-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); font-weight: 700; }
+
+    .feedback {
+      display: none; margin-top: 13px; padding: 14px 16px; border-radius: 11px; font-size: 0.93rem;
+    }
+    .feedback.show { display: block; animation: fadeIn 0.22s ease; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok-text); border: 1.5px solid var(--ok-border); }
+    .feedback.warn { background: var(--warn-bg); color: var(--warn-text); border: 1.5px solid var(--warn-border); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .quote-box {
+      background: var(--parchment); border-left: 4px solid var(--gold);
+      padding: 13px 16px; border-radius: 0 10px 10px 0; margin: 12px 0; font-size: 0.94rem;
+    }
+
+    .btn {
+      font-family: Georgia, serif; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 17px; border-radius: 10px; border: 1.5px solid var(--gold);
+      background: var(--emerald); color: var(--parchment); font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; text-decoration: none; transition: all 0.16s;
+    }
+    .btn:hover { background: var(--emerald-dark); transform: translateY(-1px); }
+    .btn.bronze { background: var(--bronze); color: var(--white); }
+    .btn.outline { background: var(--parchment); color: var(--emerald); }
+    .btn.sm { padding: 7px 12px; font-size: 0.83rem; }
+
+    /* QUIET FEEDBACK DRAWER */
+    details.quiet-box {
+      background: #FFFDF8; border: 1.5px solid #DFCFA9; border-radius: var(--radius);
+      padding: 14px 18px; margin-top: 26px;
+    }
+    details.quiet-box summary {
+      cursor: pointer; font-weight: 700; color: var(--emerald); font-size: 0.95rem;
+      list-style: none; display: flex; align-items: center; justify-content: space-between;
+    }
+    details.quiet-box summary::-webkit-details-marker { display: none; }
+    .topic-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+    .topic-btn {
+      font-family: Georgia, serif; font-size: 0.82rem; padding: 6px 12px; border-radius: 999px;
+      border: 1.5px solid var(--gold); background: var(--parchment); color: var(--emerald);
+      cursor: pointer; font-weight: 700;
+    }
+    .topic-btn.active { background: var(--emerald); color: var(--parchment); border-color: var(--emerald); }
+    .field { display: flex; flex-direction: column; gap: 5px; margin: 10px 0; }
+    .field label { font-size: 0.84rem; font-weight: 700; color: var(--emerald); }
+    .field input, .field textarea {
+      font-family: Georgia, serif; padding: 9px 11px; border: 1.5px solid #CBB88F;
+      border-radius: 9px; background: var(--parchment); font-size: 0.91rem; color: var(--ink);
+    }
+
+    footer {
+      text-align: center; padding: 22px 15px 38px; font-size: 0.83rem; color: var(--muted);
+      border-top: 1px solid #DFD2B5; max-width: 980px; margin: 0 auto;
+    }
+    @media (max-width: 720px) {
+      .bridge-cols { grid-template-columns: 1fr; }
+      .b-col.adult { border-right: none; border-bottom: 1.5px dashed #DFCFA9; }
+      .card { padding: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-tag">Сімейна освітньо-правова серія «Золотий Сувій» · © ДАРІКСАНВІКІ</div>
+    <h1>Тиха вітальня для однієї родини</h1>
+    <p>Тут немає «перших» і «останніх», немає сухого зазубрювання й немає вимоги починати з найпершої книги. Подивіться, як реальні дорослі виклики перекладаються теплою мовою саме для віку вашої дитини.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. PARENT LETTER -->
+    <section class="card warm">
+      <span class="pill dark">Чесна розмова з мамою й татом</span>
+      <h2>Про що насправді ці книги — без прикрас</h2>
+      <p>Коли дорослі чують слова «угоди», «судовий наказ» або «баланс грошей», перша думка природна: <em>«Куди це моїй дитині в 7 чи 11 років? Це ж занадто важко!»</em>. А коли їм показують казку про горішки й білочку, виникає інше запитання: <em>«Гарно, але чим це допоможе в реальному житті?»</em>.</p>
+      <p style="margin-bottom:0;">Серія «Золотий Сувій» — це <strong>місток між цими двома світами</strong>. У книзі для 7 років немає жодного слова про «інфляцію» чи «естопель» — там живе тепла казка й гра. У 11 років — детективне розслідування. У 15 — спокійний підлітковий реалізм без казкових декорацій. Але під кожною історією лежить <strong>справжній життєвий механізм</strong>, який захищатиме вашу дитину все життя — а наприкінці розділу є коротка опора і для вас.</p>
+    </section>
+
+    <!-- 2. INTERACTIVE ADULT <-> CHILD BRIDGE -->
+    <section class="card">
+      <span class="pill bronze">Головний місток серії · Оберіть вік вашої дитини</span>
+      <h2>Як одна й та сама доросла ситуація звучить у книзі для вашої дитини</h2>
+      <p style="margin-bottom:6px;">Натисніть на вік саме вашої дитини — і подивіться праворуч, як доросла проблема перетворюється на зрозумілу й безпечну історію її віку:</p>
+
+      <div class="age-bar" role="tablist" aria-label="Вибір віку дитини">
+        <button class="age-btn" onclick="setAge('3_5', this)">🌱 3,5–5 років<small>Вірші, склади й Шукалка</small></button>
+        <button class="age-btn active" onclick="setAge('6_10', this)">📖 6–10 років<small>Теплі казки без сухих термінів</small></button>
+        <button class="age-btn" onclick="setAge('10_13', this)">🧭 10–13 років<small>Детектив і Клуб Вартових</small></button>
+        <button class="age-btn" onclick="setAge('14_16', this)">⚡ 14–16+ років<small>Реальні підліткові кейси</small></button>
+      </div>
+
+      <div id="bridgeList"></div>
+
+      <div id="ageEntryRec" class="quote-box" style="margin-top:14px;"></div>
+    </section>
+
+    <!-- 3. INTERACTIVE 2-MINUTE FAMILY TASTE -->
+    <section class="card mint">
+      <span class="pill">Спробуйте просто зараз · 2 хвилини (без оцінок!)</span>
+      <h2>Міні-примірочна для обраного віку (<span id="tryAgeTitle">6–10 років</span>)</h2>
+      <p style="margin-bottom:10px;">Ось як приблизно звучить одна жива ситуація. Спробуйте обрати рішення самі або запитайте дитину — а потім подивіться на «подвійне дно» для батьків:</p>
+      <div id="tryScenarioBox" class="quote-box" style="background:var(--white);"></div>
+      <div id="tryChoices" class="choice-grid"></div>
+      <div id="tryFeedback" class="feedback"></div>
+    </section>
+
+    <!-- 4. SOFT NEXT STEPS -->
+    <section class="card warm">
+      <span class="pill dark">Ваша точка входу</span>
+      <h2>Починайте з тієї книги, до якої доросла ваша родина</h2>
+      <p>Не потрібно купувати «всю полицю одразу». Кожна книга серії працює на папері повністю самостійно, без інтернету — а QR-тренажери всередині є приємним бонусом. Якщо ваша дитина вже у 13 чи 15 років — сміливо заходьте прямо зі свого вікового рівня.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+        <a class="btn" href="https://zolotyjsuvij.github.io/" target="_blank" rel="noopener">📚 Переглянути всю вітрину книг</a>
+        <a class="btn bronze" href="https://www.instagram.com/ksunjka3/" target="_blank" rel="noopener">📩 Запитати автора в Instagram</a>
+      </div>
+    </section>
+
+    <!-- 5. QUIET UNOBTRUSIVE FEEDBACK BOX -->
+    <details class="quiet-box">
+      <summary>
+        <span>✉️ Тиха скринька для автора (поділитися думкою, ідеєю або запитати про книгу)</span>
+        <span style="font-size:0.8rem; color:var(--muted); font-weight:400;">відкрити ↓</span>
+      </summary>
+      <p style="font-size:0.88rem; color:var(--muted); margin:10px 0;">Якщо вам відгукнулася якась думка, є пропозиція ситуації з життя вашої родини або питання щодо книг — залиште коротку записку. Без реєстрації й без обов’язкових полів.</p>
+      <div class="topic-bar">
+        <button type="button" class="topic-btn active" onclick="pickTopic('Поділитися враженням', this)">💬 Враження</button>
+        <button type="button" class="topic-btn" onclick="pickTopic('Ідея ситуації для книг', this)">💡 Ідея для книг</button>
+        <button type="button" class="topic-btn" onclick="pickTopic('Запитати про книгу', this)">📚 Запитати про книгу</button>
+      </div>
+      <div class="field">
+        <label for="fbMsg">Ваша записка:</label>
+        <textarea id="fbMsg" rows="3" placeholder="Напишіть кількома словами, що було корисно, чого бракувало або про яку книгу підказати..."></textarea>
+      </div>
+      <div class="field">
+        <label for="fbContact">Як із вами зв’язатися, якщо потрібна відповідь (Instagram / Telegram / e-mail — можна залишити порожнім):</label>
+        <input id="fbContact" placeholder="Необов’язково" />
+      </div>
+      <button type="button" class="btn sm" onclick="sendQuietNote()">Надіслати тиху записку</button>
+      <div id="fbStatus" class="feedback"></div>
+    </details>
+
+  </main>
+
+  <footer>
+    <strong>Сімейна освітньо-правова серія «Золотий Сувій» · Авторська методика © ДАРІКСАНВІКІ, 2026</strong><br>
+    Видання мають освітньо-пізнавальний характер і не замінюють індивідуальної консультації адвоката чи юриста.
+  </footer>
+
+  <script>
+    // Вставте сюди URL вашого Google Apps Script (з файлу feedback_script.gs), коли створите Google Таблицю:
+    const FEEDBACK_URL = "";
+    const PAGE_NAME = "Демо-вітальня (suvij-demo)";
+
+    const AGE_LABELS = {
+      "3_5": "3,5–5 років",
+      "6_10": "6–10 років",
+      "10_13": "10–13 років",
+      "14_16": "14–16+ років"
+    };
+
+    const BRIDGES = [
+      {
+        pillar: "1. Документи, тиск і раптове блокування",
+        adultTitle: "Прийшов тривожний лист або заблокували картку за «старий борг»",
+        adultDesc: "Дорослий відклав офіційний конверт у шухляду («я ж нічого не винен!») — а через три тижні рахунок заблоковано, бо система прочитала мовчання як згоду.",
+        byAge: {
+          "3_5": { book: "«Перші стежки Лісового Містечка»", text: "Жодних слів про суд чи борги! Теплий віршик про те, що помилка на папірці не робить тебе поганим: коли щось тривожить — не ховаєшся під ковдру, а несеш показати мамі й татові при світлі." },
+          "6_10": { book: "«Це ти чи не ти?» та «Казки Золотого Сувою»", text: "Зрозуміла алегорія: «Швидке табло» на грі та кнопка відеоповтору «Стоп! Перевіряємо по-чесному!». Дитина запам’ятовує головне: запис на папері — це ще не ти сам." },
+          "10_13": { book: "«Вартові чесних слів» (Д4)", text: "Детективна історія про пісочний годинник під мискою: пісок сиплеться, навіть якщо конверт заховати. Дитина сама знаходить дві дати на конверті й зупиняє «Швидку касу-автомат»." },
+          "14_16": { book: "«Факти і строки сильніші за гучний голос» (Д4)", text: "Реалістична справа 16-річного Максима: 15 днів від поштового штемпеля, коротка заява без паніки та «Кнопка перемотки назад», якщо кошти вже встигли списати." }
+        }
+      },
+      {
+        pillar: "2. Дрібний шрифт, підписки й «акція на 3 хвилини»",
+        adultTitle: "Пробна підписка за 1 грн або «0% розстрочка», де переплата +50%",
+        adultDesc: "На першій сторінці — красива цифра, а на шостій сторінці чи за неробочим посиланням заховані щомісячні комісії, платні пакети й штрафи за вихід.",
+        byAge: {
+          "3_5": { book: "«Віршовані літери» та «Віршована книга»", text: "Ритмічні віршики по складах і гра «Шукалка»: дитина вчиться роздивлятися річ уважно, перш ніж погоджуватися, і не вірити крику «швидше-швидше!»." },
+          "6_10": { book: "«Правила чесних угод: Казки 1–7»", text: "Казка про ярмарок, музичну скриньку з наліпкою поверх тріщини та Золоте Скельце Софійки. Дитина сама бачить, що мовчання — не згода, а чек і уважність сильніші за хитрість." },
+          "10_13": { book: "«Вартові чесних слів» (Д1–Д2)", text: "Детективне полювання на наскрізний «пункт 99» і 9-ту сторінку контракту: як перехопити ініціативу в анкеті «Прошу приєднати» і перевірити реальну ціну." },
+          "14_16": { book: "«Факти і строки» (Д1–Д2)", text: "Реальні справи Тимура й Аліни: запис екрана проти темних патернів, рентген 6-ї сторінки розстрочки, перша офіційна робота та межа повернення платежу через банк." }
+        }
+      },
+      {
+        pillar: "3. Математика грошей і сімейний бюджет",
+        adultTitle: "У гаманці чи касі ніби є гроші, але наприкінці місяця — мінус і борги",
+        adultDesc: "Позичені гроші здаються «своїми», а непомітне подорожчання з’їдає заощадження швидше, ніж росте дохід.",
+        byAge: {
+          "3_5": { book: "«Перші стежки» («Великий Ярмарок»)", text: "Лічба на пальчиках і ярмаркові кошики: дитина через гру бачить, скільки горішків реально є в кошику і що не можна купити одразу все." },
+          "6_10": { book: "Том 3 «Таємниця Залізних Терезів» + Зошити А1–А3", text: "Затишна Пекарня Борсука Бориса: чому повна скринька монет після позики ще не означає прибуток — наочні Терези Балансу без жодної сухої формули." },
+          "10_13": { book: "Том 3 (старший рівень) + Зошити Б1–Б3", text: "Фінансові розслідування в Дубовому Банку та на Флоті Кота-капітана: як інфляція зменшує кошик покупок і чому прибуткова справа може застрягти без готівки." },
+          "14_16": { book: "Том 3 (Б1–Б3) + «Факти і строки» (Д2, Д6)", text: "Реальна вартість грошей у часі, математика мирової угоди, планування власного заробітку й захист від фінансових ілюзій." }
+        }
+      },
+      {
+        pillar: "4. Довіра, дружба, чужі речі та цифрова безпека",
+        adultTitle: "Позичили «на слово», змішали спільну касу або підлітка вербують «здати картку за 2 000 грн»",
+        adultDesc: "Найболючіші втрати стаються не від чужинців, а коли немає ясних меж між дружбою, чужою власністю й особистими даними.",
+        byAge: {
+          "3_5": { book: "«Перші стежки» та «Віршовані літери»", text: "Тепла гра про самокат і м’ячик: що подарували назавжди, а що друг дав погратися до вечора — і чому чужу іграшку повертають цілою." },
+          "6_10": { book: "Том 4 · Кн. 1 «Код Скляного Сейфа»", text: "Казкова історія про ключі від скриньки, гардеробний жетон і чесного зберігача: чому не можна віддавати чи міняти річ, яку тобі просто довірили поберегти." },
+          "10_13": { book: "Том 4 · Кн. 2 «Таємниця Трьох Ключів»", text: "7 детективних справ про спільну касу команди, довіреність (чому без дати вона недійсна) та етику чистих рук — коли ти сам стаєш сильнішим." },
+          "14_16": { book: "Том 4 · Кн. 3 «Перший щит» + «Факти і строки» (Д3)", text: "Антидроп-Щит без прикрас: чому власна банківська картка й електронний підпис — продовження паспорта, і як не зруйнувати біографію за «легкі 2 000 грн»." }
+        }
+      },
+      {
+        pillar: "5. Емоційний тиск і внутрішній спокій",
+        adultTitle: "На вас кричать, дають «три хвилини» й соромлять: «Не затримуйте чергу!»",
+        adultDesc: "Більшість програшів у спорах стаються не через незнання правил, а через фізіологічний ступор від чужого голосу та сором попросити паузу.",
+        byAge: {
+          "3_5": { book: "«Перші стежки»", text: "Простий тілесний якір «Склянка каламутної води»: три повільні вдихи, щоб заспокоїти хвилю всередині й говорити рівним голосом." },
+          "6_10": { book: "«Правила чесних угод» + «Це ти чи не ти?»", text: "Компас Бобра Гната (План А → План Б) і правило: «Коли хтось кричить — спочатку три вдихи, потім запитання»." },
+          "10_13": { book: "«Вартові чесних слів» (Д3, Д7)", text: "«Дуель у 4 раундах» на лінії паркану: як чотири спокійні запитання про документи й межу змушують гучного шантажиста відступити." },
+          "14_16": { book: "«Факти і строки» (Д3, Д7 + сторінка батькам)", text: "Аптечка «Я вже підписав», готова «Фраза для дзвінка дорослому без сорому» та сторінка «Для того, хто стоїть поруч» — як батькам бути тилом, а не контролером." }
+        }
+      }
+    ];
+
+    const ENTRY_RECS = {
+      "3_5": "<strong>Природна перша книга для 3,5–5 років:</strong> «Перші стежки Лісового Містечка» (вірші по складах, Шукалка золотих горішків і «Великий Ярмарок») або «Віршовані літери» (А–Я) — родина грається 5 хвилин перед сном, без жодного перевантаження.",
+      "6_10": "<strong>Природна перша книга для 6–10 років:</strong> «Правила чесних угод: Казки 1–7» або «Казки Золотого Сувою» (+ за бажанням «Це ти чи не ти?» для спільної сімейної розмови про документи).",
+      "10_13": "<strong>Природна перша книга для 10–13 років:</strong> «Вартові чесних слів» (7 детективних розслідувань Д1–Д7) або Том 3 «Таємниця Залізних Терезів» із квест-зошитом — дитина читає із захватом сама, а ви маєте короткі опори в синіх блоках.",
+      "14_16": "<strong>Природна перша книга для 14–16+ років:</strong> «Факти і строки сильніші за гучний голос» (формат А5 без казкових декорацій) або «Перший щит» — плюс доросла книга «Архітектори Довіри», якщо хочете зануритися глибше самі."
+    };
+
+    const TRY_SCENES = {
+      "3_5": {
+        q: "<strong>Сцена для гри з малюком (3,5–5 років):</strong> У пісочниці друг дав погратися своїм червоним самоскидом «до вечора». Увечері малюк не хоче віддавати: «Я ж грався, він тепер мій!». Як у книзі дитина сама відчуває чесну межу?",
+        opts: [
+          { t: "Через теплу історію: «Подарунок — твій назавжди, а іграшка друга прийшла в гості й сумує за своїм домом — повертаємо цілою!»", ok: true, parent: "<strong>Очима мами й тата:</strong> без жодного юридичного слова ви щойно заклали межу між правом власності та тимчасовим користуванням (позичкою). У 15 років ця сама звичка вбереже від чужих боргів і конфліктів із друзями." },
+          { t: "Суворо забрати іграшку зі словами «так не можна, бо я так сказав(ла)»", ok: false, parent: "<strong>Очима мами й тата:</strong> заборона «бо я так сказав» працює, поки дорослий поруч. Казковий образ дає дитині власне внутрішнє пояснення, яке залишається з нею назавжди." }
+        ]
+      },
+      "6_10": {
+        q: "<strong>Сцена для читання з дитиною 6–10 років:</strong> На ярмарку дитина купила музичну скриньку, а вдома під красивою наліпкою на денці виявилася тріщина. Продавець каже: «У мене дрібним шрифтом написано — обміну немає!». Що робить герой книги?",
+        opts: [
+          { t: "Бере чек, вмикає спокій («три вдихи») і показує: наліпка зверху — це не випадковість, а дрібний шрифт не сильніший за чесні правила!", ok: true, parent: "<strong>Очима мами й тата:</strong> дитина грає в детектива із Золотим Скельцем, а паралельно засвоює реальний дорослий щит: збереження чека, право вибору при браку й несправедливість прихованих умов (у Мікро-довіднику для вас подано точні опори)." },
+          { t: "Засмучується й викидає скриньку, щоб не сваритися з продавцем", ok: false, parent: "<strong>Очима мами й тата:</strong> саме так у дитинстві формується «вивчена безпорадність» перед чужим гучним голосом. Книги серії м’яко замінюють страх на спокійний алгоритм План А → План Б." }
+        ]
+      },
+      "10_13": {
+        q: "<strong>Сцена для 10–13 років:</strong> При записі до велоклубу на вході висить табличка «80 горішків на сезон», але в анкеті написано: «Я ПРОШУ приєднати мене до Секретних Правил у закритій папці (пункт 99)». І дають 3 хвилини. Як відповідає Вартовий?",
+        opts: [
+          { t: "Перехоплює хід: «Якщо це МОЯ заява — вписую в неї тверду ціну 80 горішків і прошу показати тарифи при денному світлі, а “темну комору” не підписую»", ok: true, parent: "<strong>Очима мами й тата:</strong> підліток у грі розкриває головний трюк договорів приєднання, на якому роками обпікаються дорослі в банках, гуртках і сервісах." },
+          { t: "Підписує швидше, бо незручно затримувати чергу", ok: false, parent: "<strong>Очима мами й тата:</strong> більшість невигідних угод у житті підписують не через брак розуму, а через незручність сказати «я спочатку прочитаю». Клуб Вартових тренує саме цю м’язову пам’ять." }
+        ]
+      },
+      "14_16": {
+        q: "<strong>Сцена для 14–16+ років:</strong> Підліток хоче купити кросівки в Instagram за 3 000 грн (продавець просить скинути на особисту картку за 10 хвилин) — або йому в чаті пропонують 2 000 грн за «оренду його картки на тиждень». Яка одна звичка рятує одразу від обох пасток?",
+        opts: [
+          { t: "Пауза на 3 вдихи + чітка межа: жодних переказів незнайомцям на особисту картку (там не працює повернення через банк) і жодної передачі своєї картки чи КЕП («це продовження мого паспорта»)", ok: true, parent: "<strong>Очима мами й тата:</strong> одна така розмова у 14 років реально рятує від блокування рахунків на роки, чужих боргів і кримінальних справ. А в книзі для вас є окрема сторінка «Для того, хто стоїть поруч»." },
+          { t: "Довіритися, якщо акаунт має гарні фото й багато підписників", ok: false, parent: "<strong>Очима мами й тата:</strong> у 2026 році підроблені відгуки й вербування підлітків у «дропи» — масова пастка. Книга дає підлітку не залякування, а холодний імунітет і фразу для дзвінка вам без сорому." }
+        ]
+      }
+    };
+
+    let currentAge = "6_10";
+    let currentTopic = "Поділитися враженням";
+
+    function setAge(age, btn) {
+      currentAge = age;
+      document.querySelectorAll(".age-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderBridge();
+      renderTry();
+    }
+
+    function renderBridge() {
+      const wrap = document.getElementById("bridgeList");
+      wrap.innerHTML = BRIDGES.map(b => {
+        const c = b.byAge[currentAge];
+        return `
+          <article class="bridge-card">
+            <div class="bridge-head">
+              <strong>${b.pillar}</strong>
+              <span style="font-size:0.8rem; color:var(--bronze); font-weight:700;">Лінза віку: ${AGE_LABELS[currentAge]}</span>
+            </div>
+            <div class="bridge-cols">
+              <div class="b-col adult">
+                <span class="b-label">🏛️ Як це виглядає у дорослому світі</span>
+                <p><strong>${b.adultTitle}</strong></p>
+                <p style="margin-bottom:0; color:var(--muted);">${b.adultDesc}</p>
+              </div>
+              <div class="b-col child">
+                <span class="b-label">📖 Як це звучить у книзі для ${AGE_LABELS[currentAge]}</span>
+                <p>${c.text}</p>
+                <span class="book-tag">📚 ${c.book}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+      document.getElementById("ageEntryRec").innerHTML = ENTRY_RECS[currentAge];
+    }
+
+    function renderTry() {
+      const sc = TRY_SCENES[currentAge];
+      document.getElementById("tryAgeTitle").textContent = AGE_LABELS[currentAge];
+      document.getElementById("tryScenarioBox").innerHTML = sc.q;
+      document.getElementById("tryFeedback").className = "feedback";
+      document.getElementById("tryChoices").innerHTML = sc.opts.map((o, i) =>
+        `<button class="choice-btn" onclick="pickTry(${i}, this)">${o.t}</button>`
+      ).join("");
+    }
+
+    function pickTry(i, btn) {
+      const o = TRY_SCENES[currentAge].opts[i];
+      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("picked","picked-warn"));
+      btn.classList.add(o.ok ? "picked" : "picked-warn");
+      const fb = document.getElementById("tryFeedback");
+      fb.className = "feedback show " + (o.ok ? "ok" : "warn");
+      fb.innerHTML = o.parent;
+    }
+
+    function pickTopic(t, btn) {
+      currentTopic = t;
+      document.querySelectorAll(".topic-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function sendQuietNote() {
+      const msg = document.getElementById("fbMsg").value.trim();
+      const contact = document.getElementById("fbContact").value.trim();
+      const st = document.getElementById("fbStatus");
+      if (msg.length < 3) {
+        st.className = "feedback show warn";
+        st.innerHTML = "Напишіть хоча б кілька слів у полі записки.";
+        return;
+      }
+      if (FEEDBACK_URL) {
+        st.className = "feedback show warn";
+        st.innerHTML = "Надсилаємо вашу тиху записку…";
+        fetch(FEEDBACK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ page: PAGE_NAME, topic: currentTopic, message: msg, contact: contact })
+        }).then(() => {
+          document.getElementById("fbMsg").value = "";
+          document.getElementById("fbContact").value = "";
+          st.className = "feedback show ok";
+          st.innerHTML = "<strong>Дякуємо!</strong> Вашу записку тихо збережено для автора.";
+        }).catch(() => {
+          st.className = "feedback show warn";
+          st.innerHTML = "Не вдалося надіслати автоматично. Ви завжди можете написати напряму в Instagram: <a href='https://www.instagram.com/ksunjka3/' target='_blank' rel='noopener'>@ksunjka3</a>.";
+        });
+      } else {
+        try {
+          const prev = JSON.parse(localStorage.getItem("zs_quiet_notes") || "[]");
+          prev.push({ date: new Date().toLocaleDateString("uk-UA"), topic: currentTopic, msg: msg });
+          localStorage.setItem("zs_quiet_notes", JSON.stringify(prev));
+        } catch (e) {}
+        st.className = "feedback show ok";
+        st.innerHTML = `<strong>Записку збережено!</strong> Щоб отримати відповідь особисто, ви також можете надіслати її напряму в <a href="https://www.instagram.com/ksunjka3/" target="_blank" rel="noopener">Instagram @ksunjka3</a>.`;
+      }
+    }
+
+    renderBridge();
+    renderTry();
+  </script>
+</body>
+</html>
