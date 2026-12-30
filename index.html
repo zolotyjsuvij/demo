@@ -221,6 +221,15 @@
       .sticky-age-inner { justify-content: center; }
       .s-age-btn { padding: 5px 9px; font-size: 0.76rem; }
     }
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+    .lab-bridge {
+      background: #FFFDF7; border: 1.5px dashed var(--emerald); border-radius: 12px;
+      padding: 14px 16px; margin-top: 16px; text-align: center; font-size: 0.92rem;
+    }
+    .dinner-q {
+      display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(30,77,59,0.28);
+      font-style: italic; color: var(--emerald-dark);
+    }
   </style>
 </head>
 <body>
@@ -282,6 +291,11 @@
       <div id="tryScenarioBox" class="quote-box" style="background:var(--white);"></div>
       <div id="tryChoices" class="choice-grid"></div>
       <div id="tryFeedback" class="feedback"></div>
+      <div class="lab-bridge">
+        <strong>Хочете спробувати методологію на живій міжтомній задачі просто зараз?</strong><br>
+        Відкрийте <a href="https://zolotyjsuvij.github.io/lab/" target="_blank" rel="noopener" style="color:var(--emerald); font-weight:700;">🧪 Лабораторію Життєвих Рішень (7–12 та 13–16+ років) →</a> або спробуйте унікальні тизери до кожної з 13 книг на <a href="https://zolotyjsuvij.github.io/#catalogSection" target="_blank" rel="noopener" style="color:var(--bronze); font-weight:700;">головній вітрині</a>.<br>
+        <span style="font-size:0.82rem; color:var(--muted);">Повні поглавні тренажери до кожного тому відкриваються за QR-кодами всередині друкованих книг — усе працює у вашому браузері без реєстрації.</span>
+      </div>
     </section>
 
     <!-- 4. SOFT NEXT STEPS -->
@@ -289,9 +303,10 @@
       <span class="pill dark">Ваша точка входу</span>
       <h2>Починайте з тієї книги, до якої доросла ваша родина</h2>
       <p>Не потрібно купувати «всю полицю одразу». Кожна книга серії працює на папері повністю самостійно, без інтернету — а QR-тренажери всередині є приємним бонусом. Якщо ваша дитина вже у 13 чи 15 років — сміливо заходьте прямо зі свого вікового рівня.</p>
+      <p style="font-size:0.88rem; color:var(--muted); margin:6px 0 0;">Напишіть у дірект <strong>@ksunjka3</strong> кодове слово <strong>СУВІЙ</strong> — надішлемо зразки сторінок і допоможемо обрати книгу під вік вашої дитини.</p>
       <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
-        <a class="btn" href="https://zolotyjsuvij.github.io/" target="_blank" rel="noopener">📚 Переглянути всю вітрину книг</a>
-        <a class="btn bronze" href="https://www.instagram.com/ksunjka3/" target="_blank" rel="noopener">📩 Запитати автора в Instagram</a>
+        <a class="btn" href="https://zolotyjsuvij.github.io/" target="_blank" rel="noopener">📚 Переглянути всю вітрину (13 книг + 8 зошитів)</a>
+        <a class="btn bronze" href="https://www.instagram.com/ksunjka3/" target="_blank" rel="noopener">📩 Написати «СУВІЙ» у дірект Instagram</a>
       </div>
     </section>
 
@@ -315,7 +330,9 @@
         <label for="fbContact">Як із вами зв’язатися, якщо потрібна відповідь (Instagram / Telegram / e-mail — можна залишити порожнім):</label>
         <input id="fbContact" placeholder="Необов’язково" />
       </div>
+      <div class="hp-field" aria-hidden="true"><label for="fbTrap">Не заповнюйте</label><input id="fbTrap" tabindex="-1" autocomplete="off" /></div>
       <button type="button" class="btn sm" onclick="sendQuietNote()">Надіслати тиху записку</button>
+      <p style="font-size:0.8rem; color:var(--muted); margin:8px 0 0;">🔒 Записка летить лише автору. Нікуди більше.</p>
       <div id="fbStatus" class="feedback"></div>
     </details>
 
@@ -329,7 +346,7 @@
   <script>
     // Вставте сюди URL вашого Google Apps Script (з файлу feedback_script.gs), коли створите Google Таблицю:
     const FEEDBACK_URL = "";
-    const PAGE_NAME = "Демо-вітальня (suvij-demo)";
+    const PAGE_NAME = "Демо-вітальня (zolotyjsuvij/demo)";
 
     const AGE_LABELS = {
       "3_5": "3,5–5 років",
@@ -507,13 +524,15 @@
       ).join("");
     }
 
+    const DINNER_QUESTIONS = {'3_5': '🍽️ Запитайте малюка за вечерею: «Яка іграшка вдома твоя назавжди, а яку ми б повернули другу ввечері?»', '6_10': '🍽️ Запитайте дитину за вечерею: «А що б ти спокійно сказав(ла) продавцеві, якби під наліпкою знайшлася тріщина?»', '10_13': '🍽️ Запитайте за вечерею: «Що ти зробиш, якщо за спиною чекає черга, а тобі дають анкету з дрібним шрифтом і 3 хвилини?»', '14_16': '🍽️ Запитайте підлітка за вечерею: «Як би ти ввічливо й твердо відповів(ла) знайомому, який пропонує “легкі 2 000 грн за переказ через картку”?»'};
+
     function pickTry(i, btn) {
       const o = TRY_SCENES[currentAge].opts[i];
       btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("picked","picked-warn"));
       btn.classList.add(o.ok ? "picked" : "picked-warn");
       const fb = document.getElementById("tryFeedback");
       fb.className = "feedback show " + (o.ok ? "ok" : "warn");
-      fb.innerHTML = o.parent;
+      fb.innerHTML = o.parent + `<span class="dinner-q">${DINNER_QUESTIONS[currentAge]}</span>`;
     }
 
     function pickTopic(t, btn) {
@@ -523,6 +542,7 @@
     }
 
     function sendQuietNote() {
+      if (document.getElementById("fbTrap") && document.getElementById("fbTrap").value.trim() !== "") return;
       const msg = document.getElementById("fbMsg").value.trim();
       const contact = document.getElementById("fbContact").value.trim();
       const st = document.getElementById("fbStatus");
